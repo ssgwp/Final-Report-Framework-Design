@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.coverage
+.pytest_cache/
+results*/
+web_uploads/
+node_modules/

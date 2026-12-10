@@ -1,0 +1,6 @@
+parameter,value,unit,description
+number_of_doctors,,doctors,Number of doctors available
+clinic_duration,,minutes,Simulation operating period
+booking_grace_period,,minutes,Maximum late arrival allowed for booked patients
+time_slot_duration,,minutes,Duration of each appointment window
+simulation_replications,,runs,Number of experimental replications

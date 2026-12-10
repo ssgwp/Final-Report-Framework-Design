@@ -1,0 +1,36 @@
+%% Figure 4.1 — Conceptual Patient Flow through the Hybrid Scheduling Framework
+flowchart TD
+    A([Patient Arrival]) --> B{Arrival Type?}
+
+    B -->|Pre-booked appointment| C[Check-in against\nTime-Slot Register]
+    B -->|Walk-in, no booking| D[Triage / Classification]
+
+    C --> C1{Arrived within\ngrace period?}
+    C1 -->|Yes, on time| E[Time-Slot Queue]
+    C1 -->|No, late arrival| D
+
+    D --> D1{Triage Level\nAssigned}
+    D1 -->|Emergency / Urgent| F[Priority Queue]
+    D1 -->|Routine| G[FCFS Queue]
+
+    F --> H{Doctor Available?}
+    E --> H
+    G --> H
+
+    H -->|No| I[Wait — position determined\nby Scheduler/Dispatcher]
+    I --> H
+
+    H -->|Yes| J[Scheduler/Dispatcher\nselects next patient]
+    J --> K{Selection Rule}
+    K -->|"1. Priority Queue\n   (always first, preempts)"| L[Doctor Consultation]
+    K -->|"2. Time-Slot Queue\n   (if within own slot window)"| L
+    K -->|"3. FCFS Queue\n   (fills remaining gaps)"| L
+
+    L --> M([Patient Exit /\nDischarge or Referral])
+
+    style A fill:#2E7D32,color:#fff
+    style M fill:#2E7D32,color:#fff
+    style F fill:#C62828,color:#fff
+    style E fill:#1565C0,color:#fff
+    style G fill:#EF6C00,color:#fff
+    style J fill:#6A1B9A,color:#fff

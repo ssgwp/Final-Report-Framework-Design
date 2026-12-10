@@ -1,0 +1,42 @@
+%% Figure 4.2 — Logical Component Architecture of the Hybrid Scheduling Framework
+flowchart LR
+    subgraph Input["Data Sources"]
+        HHIMS[(HHIMS Patient\n& Booking Records)]
+        HIST[(Historical Arrival\nData)]
+    end
+
+    PAH[Patient Arrival\nHandler]
+    TC[Triage /\nClassifier]
+    PQM[Priority Queue\nManager]
+    FQM[FCFS Queue\nManager]
+    TSM[Time-Slot\nManager]
+    FDP[Forecasting &\nDemand Prediction\nModule]
+    SD{{Scheduler /\nDispatcher}}
+    DOC[[Doctor Resource]]
+
+    HHIMS -->|booking records| TSM
+    HIST -->|arrival logs| FDP
+    FDP -->|predicted arrival rate\nper hour/day| TSM
+
+    PAH -->|new arrival event| TC
+    TC -->|urgent/emergency| PQM
+    TC -->|routine, walk-in| FQM
+    TC -->|pre-booked, verified| TSM
+
+    PQM -->|priority patient ready| SD
+    FQM -->|next FCFS patient ready| SD
+    TSM -->|slot patient ready| SD
+
+    SD -->|assigns next patient| DOC
+    DOC -->|consultation complete\nfeedback| SD
+    SD -.->|queue state update| PQM
+    SD -.->|queue state update| FQM
+    SD -.->|slot state update| TSM
+
+    style SD fill:#6A1B9A,color:#fff
+    style DOC fill:#2E7D32,color:#fff
+    style TC fill:#00838F,color:#fff
+    style PQM fill:#C62828,color:#fff
+    style FQM fill:#EF6C00,color:#fff
+    style TSM fill:#1565C0,color:#fff
+    style FDP fill:#4527A0,color:#fff

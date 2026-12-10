@@ -1,0 +1,12 @@
+comparison,metric,mean_diff,ci_lo,ci_hi,n,ci_excludes_zero
+hybrid - fcfs,mean_wait,-9.478376315843803,-10.67790293594776,-8.278849695739847,100,True
+hybrid - fcfs,median_wait,-16.18864849771709,-18.749720310716516,-13.627576684717663,100,True
+hybrid - fcfs,p90_wait,-11.84764750776199,-14.509157980522176,-9.186137035001803,100,True
+hybrid - fcfs,pct_wait_gt30,-0.18091413526325567,-0.21231474103893078,-0.14951352948758057,100,True
+hybrid - fcfs,utilisation,0.0029605161987374586,0.0008129404814331176,0.0051080919160418,100,True
+hybrid - fcfs,mean_queue_len,-2.061774926398786,-2.3382364665363156,-1.7853133862612562,100,True
+hybrid - fcfs,peak_queue_len,-4.79,-5.355664434147809,-4.224335565852191,100,True
+hybrid - fcfs,elapsed_min,2.8864109617493297,1.60423994956465,4.1685819739340095,100,True
+hybrid - fcfs,mean_wait_emergency,,,,0,False
+hybrid - fcfs,mean_wait_urgent,,,,0,False
+hybrid - fcfs,mean_wait_routine,,,,0,False

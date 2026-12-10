@@ -1,0 +1,43 @@
+................................................                         [100%]
+============================== warnings summary ===============================
+..\covenv\Lib\site-packages\fastapi\testclient.py:1
+  <venv>\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_web_api.py::test_preview_sample_workbook
+tests/test_web_api.py::test_preview_sample_workbook
+tests/test_web_api.py::test_preview_sample_workbook
+tests/test_web_api.py::test_preview_sample_workbook
+tests/test_web_api.py::test_preview_uploaded_workbook
+tests/test_web_api.py::test_preview_uploaded_workbook
+tests/test_web_api.py::test_preview_uploaded_workbook
+tests/test_web_api.py::test_preview_uploaded_workbook
+  <venv>\web_api.py:334: Pandas4Warning: ExcelFile.parse is deprecated. Use pd.read_excel instead.
+    counts[name] = {"rows": int(len(xl.parse(name)))}
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.2-final-0 _______________
+
+Name                              Stmts   Miss Branch BrPart  Cover
+-------------------------------------------------------------------
+simulation\__init__.py                0      0      0      0   100%
+simulation\arrivals.py              127      6     40      8    92%
+simulation\classifier.py             44      0     10      0   100%
+simulation\config.py                 25      0      0      0   100%
+simulation\data_loader.py           199     10     44     10    91%
+simulation\dispatcher.py             29      0     16      0   100%
+simulation\doctor.py                 23      1      0      0    96%
+simulation\fcfs_queue.py             13      0      0      0   100%
+simulation\forecasting.py            18      1      2      1    90%
+simulation\metrics.py                44      6     14      2    86%
+simulation\model_baseline.py         50      0      6      0   100%
+simulation\model_hybrid.py           39      0      6      0   100%
+simulation\ordering.py                3      0      0      0   100%
+simulation\patient.py                37      1      2      1    95%
+simulation\priority_queue.py         17      0      0      0   100%
+simulation\rng.py                    10      0      0      0   100%
+simulation\time_slot_manager.py      58      0      8      1    98%
+-------------------------------------------------------------------
+TOTAL                               736     25    148     23    94%
+48 passed, 9 warnings in 4.81s
