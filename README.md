@@ -1,5 +1,7 @@
 # Hybrid outpatient scheduling simulation (MSc dissertation code)
 
+> **Parameter note.** The original design text used a 15-minute booking grace period and a 1-minute call-in delay. The executed values in `simulation/config.py` are **20 minutes** and **0.25 minute**, and every result in the report uses them (report Section 4.4 and Table 21). The "18 minutes early against a 15-minute grace period" bug description below records the earlier implementation as it was found.
+
 Code, tests and experiment outputs for the MSc Software Engineering dissertation *Enhancing Appointment Scheduling Efficiency in Sri Lankan Government Hospitals: A Data-Driven and System-Oriented Approach*.
 A SimPy discrete-event simulation compares a hybrid FCFS + triage-priority + time-slot policy with a pure first-come-first-served baseline.
 
@@ -228,7 +230,7 @@ the exact patients in `patient_input.csv` under both scenarios -- "Experiment
 A" (FCFS) vs "Experiment B" (Hybrid), Chapter 4 §4.7.6/§4.7.8 -- and writes to
 `results_csv/*.csv`. `patient_input_sample.csv` includes 31 patients: the 30
 from the worked dissertation example plus one (`P031`) deliberately booked
-180 minutes but checked in at 210 -- 30 minutes late, past the 15-minute
+180 minutes but checked in at 210 -- 30 minutes late, past the 20-minute
 grace period -- specifically to exercise the forfeiture rule end to end.
 `hospital_config.csv` is `parameter,value,unit,description` rows (doctors,
 clinic duration, grace period, slot duration, replication count); the
@@ -264,7 +266,7 @@ one explicitly.
   model uses a plain doctor free-list (`DoctorPool`) plus a single custom
   `dispatcher_process` that owns every assignment decision -- see the
   module docstring in `simulation/dispatcher.py`.
-- **`DOCTOR_CALL_IN_DELAY_MINUTES`** (config.py, default 1 minute) is a small,
+- **`DOCTOR_CALL_IN_DELAY_MINUTES`** (config.py, default 0.25 minute) is a small,
   non-clinical modelling addition: without a gap between "doctor assigned"
   and "consultation started", pseudocode 4.4.4(c)'s
   `consultationStarted = FALSE` branch would be unreachable. Set to 0 to

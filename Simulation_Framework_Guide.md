@@ -35,7 +35,7 @@ Every patient is a `Patient` object (`simulation/patient.py`) that moves through
 Arrival → Classification (AssignPatient) → wait for Dispatcher → Doctor assigned → Consultation → Done
 ```
 
-Classification (`simulation/classifier.py`) checks: does this patient have a booking, and did they check in within the 15-minute grace period? If yes → **Time-Slot Queue**. If no (walk-in, or booking forfeited due to lateness) → triage them (Emergency/Urgent/Routine) and route to the **Priority Queue** or **FCFS Queue**.
+Classification (`simulation/classifier.py`) checks: does this patient have a booking, and did they check in within the 20-minute grace period? If yes → **Time-Slot Queue**. If no (walk-in, or booking forfeited due to lateness) → triage them (Emergency/Urgent/Routine) and route to the **Priority Queue** or **FCFS Queue**.
 
 ### 2.3 The Dispatcher — the hard part
 
@@ -43,7 +43,7 @@ SimPy's built-in `Resource`/`PriorityResource` can't express *"check the Priorit
 
 So doctors are a plain free-list (`DoctorPool`, `simulation/doctor.py`), not a SimPy `Resource`. Each patient blocks on its own `env.event()` rather than a resource request, and only one process — `dispatcher_process` (`simulation/dispatcher.py`) — is ever allowed to resolve that event. Whenever something changes (new arrival, doctor freed up), a non-blocking message goes into a `wakeup` mailbox; the Dispatcher wakes up, drains the mailbox, and assigns patients to free doctors via `select_next_patient()` — a direct, unit-tested translation of the framework's precedence rule.
 
-**Preemption** (an Emergency patient bumping a slot patient mid-call-in) genuinely needs SimPy's `process.interrupt()`. A small `DOCTOR_CALL_IN_DELAY` (1 minute, `config.py`) creates a real window between "doctor assigned" and "consultation started" so this branch is actually reachable and testable, not dead code.
+**Preemption** (an Emergency patient bumping a slot patient mid-call-in) genuinely needs SimPy's `process.interrupt()`. A small `DOCTOR_CALL_IN_DELAY` (0.25 minute, `config.py`) creates a real window between "doctor assigned" and "consultation started" so this branch is actually reachable and testable, not dead code.
 
 ### 2.4 Two models, one arrival stream
 

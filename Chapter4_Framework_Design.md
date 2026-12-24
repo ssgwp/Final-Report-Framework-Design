@@ -133,7 +133,7 @@ Every arriving patient is passed through `AssignPatient`, which first checks whe
 FUNCTION CheckIn(patient):
     delta <- CurrentTime() - patient.bookedSlotTime
 
-    IF delta <= GRACE_PERIOD THEN            // e.g. 15 minutes
+    IF delta <= GRACE_PERIOD THEN            // e.g. 20 minutes
         RETURN TRUE                          // slot honoured
     ELSE
         RETURN FALSE                         // slot forfeited, demote to FCFS
@@ -279,7 +279,7 @@ Table 4.1 summarises the simulation model as three columns — the data it consu
 | Check-in time | Time-slot scheduling (4.4.3) | Waiting time by triage level |
 | Triage level | Hybrid dispatcher (4.4.4d) | Queue length / congestion |
 | Consultation / service time | Emergency preemption (4.4.4c) | Doctor / resource utilisation |
-| Number of available doctors | 15-minute booking grace period (4.4.4b) | Patient throughput |
+| Number of available doctors | 20-minute booking grace period (4.4.4b) | Patient throughput |
 | Clinic operating duration | Demand forecasting (4.5) | Time-slot performance (booking honour rate) |
 | Booking grace period | | 95% confidence interval (across replications) |
 | Time-slot capacity | | |
@@ -311,7 +311,7 @@ The framework specifies an 8-hour (480-minute) clinic period by default and, con
 Beyond the hospital-level parameters, three further input categories complete the model:
 
 - **Patient arrival data** — the number of patients arriving per period (e.g. hourly), from which an inter-arrival distribution is derived. Where hospital-recorded arrival counts are unavailable, this must be stated as a synthetically generated or calibrated parameter, never presented as observed hospital data [CITE].
-- **Booking data** — booking status (booked/walk-in), appointment time, check-in time, and the outcome of the grace-period check (4.4.4b). For example, a 10:00 appointment checked in at 10:10 falls within the 15-minute grace period and the booking is retained; the same appointment checked in at 10:25 falls outside it, the booking is forfeited, and the patient is re-triaged and moved to the back of the FCFS queue.
+- **Booking data** — booking status (booked/walk-in), appointment time, check-in time, and the outcome of the grace-period check (4.4.4b). For example, a 10:00 appointment checked in at 10:10 falls within the 20-minute grace period and the booking is retained; the same appointment checked in at 10:25 falls outside it, the booking is forfeited, and the patient is re-triaged and moved to the back of the FCFS queue.
 - **Triage data** — each patient's assessed urgency (Emergency / Urgent / Routine, Section 4.4.2). The framework treats this as an input already determined by clinical triage practice; it does not attempt to simulate diagnosis.
 - **Consultation/service-time data** — how long each consultation takes, needed to parameterise the service-time distribution used across all queue types.
 
@@ -349,7 +349,7 @@ Separately from per-patient records, the model requires a small set of hospital-
 
 ```
 Clinic duration            = 480 minutes
-Booking grace period       = 15 minutes
+Booking grace period       = 20 minutes
 Number of doctors          = [actual, or explicitly stated assumption]
 Time-slot duration         = [defined value]
 Arrival rate                = [estimated / calibrated value]

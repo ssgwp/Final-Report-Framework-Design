@@ -15,7 +15,7 @@ Ready to copy directly into presentation software. Matches the reviewer-recommen
 | Check-in time | Time-Slot Scheduling | Queue length |
 | Triage level | Hybrid Dispatcher | Doctor utilisation |
 | Consultation time | Emergency Preemption | Patient throughput |
-| Doctor availability | 15-min grace period | Waiting time by triage |
+| Doctor availability | 20-min grace period | Waiting time by triage |
 | Time-slot capacity | Demand Forecasting | 95% Confidence Interval |
 | Clinic duration | | Time-slot performance |
 

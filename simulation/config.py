@@ -29,7 +29,7 @@ the three evaluation claims in Chapter 3/4:
 
 # --- Simulation horizon --------------------------------------------------
 SIM_DURATION_MINUTES = 480          # one 8-hour OPD clinic day (08:00-16:00)
-N_REPLICATIONS = 30                 # independent single-day replications per scenario
+N_REPLICATIONS = 30                 # default for the UI/CLI; the report's experiments use 100 (seeds 42-141), set in experiments/chapter6_experiments.py
 RANDOM_SEED_BASE = 42               # base seed; each replication derives its own seed
 
 # --- Resources -------------------------------------------------------------
